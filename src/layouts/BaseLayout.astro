@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG } from '../config/site';
+import { getDictionary } from '../i18n/utils';
+import CustomCursor from '../components/ui/CustomCursor';
+import Navbar from '../components/ui/Navbar';
+import ScrollProgress from '../components/ui/ScrollProgress.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const dict = getDictionary('es');
+const {
+  title = dict.meta.title,
+  description = SITE_CONFIG.seo.descriptionEs,
+} = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : 'https://yahir-rivero-portfolio.vercel.app/';
+const ogImageUrl = Astro.site ? new URL('/og-image.svg', Astro.site).toString() : '/og-image.svg';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050507" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter / X Meta -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#050507] text-[#F4F4F6] selection:bg-[#F5FF00] selection:text-[#050507]">
+    <a
+      href="#main-content"
+      data-i18n="nav.skipToContent"
+      class="visually-hidden focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#F5FF00] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-[#050507]"
+    >
+      {dict.nav.skipToContent}
+    </a>
+
+    <ScrollProgress />
+    <CustomCursor client:load />
+    <Navbar client:load />
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <script>
+      import { initCardSpotlight, initPortfolioAnimations } from '../utils/animations';
+      initPortfolioAnimations();
+      initCardSpotlight();
+    </script>
+  </body>
+</html>

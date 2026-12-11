@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "title": "Yahir Rivero — Desarrollador Full-Stack & QA",
+    "description": "Portafolio de Yahir Rivero: TSU en Informática y estudiante de último año de Ingeniería en Informática. Arquitectura limpia, sistemas escalables y aseguramiento de la calidad."
+  },
+  "nav": {
+    "skipToContent": "Saltar al contenido principal",
+    "work": "Vitrina",
+    "projects": "Proyectos",
+    "stack": "Stack",
+    "about": "Sobre Mí",
+    "contact": "Contacto",
+    "cvLabel": "CV",
+    "cvAria": "Descargar currículum vitae en PDF",
+    "letsTalk": "Hablemos",
+    "langToggleAria": "Cambiar idioma a Inglés"
+  },
+  "hero": {
+    "tagPortfolio": "PORTAFOLIO — 2026",
+    "tagRole": "FULL-STACK · QA ENGINEER",
+    "tagStatus": "DISPONIBLE · REMOTO",
+    "firstName": "YAHIR",
+    "lastName": "RIVERO",
+    "roleLabel": "ROL",
+    "roleTitle": "TSU en Informática & Estudiante de Último Año de Ingeniería en Informática — Full-Stack & QA",
+    "subtitle": "Construyo sistemas web y móviles escalables con arquitectura limpia, código modular y aseguramiento de la calidad verificado.",
+    "ctaProjects": "Ver proyectos",
+    "ctaContact": "Contactar",
+    "scrollHint": "Desliza o mueve el cursor sobre la escena 3D",
+    "portraitAlt": "Retrato profesional de Yahir Rivero"
+  },
+  "showcase": {
+    "eyebrow": "VITRINA DE PROYECTOS",
+    "title": "Arquitecturas en Producción",
+    "subtitle": "Recorrido visual por los sistemas clínicos, plataformas institucionales, aplicaciones móviles y entornos educativos que he diseñado.",
+    "pauseLabel": "Pausar vitrina",
+    "playLabel": "Reanudar vitrina"
+  },
+  "projects": {
+    "eyebrow": "TRABAJO SELECCIONADO",
+    "title": "Proyectos Destacados",
+    "subtitle": "Sistemas en producción, plataformas educativas y prototipos móviles construidos bajo principios de modularidad, rendimiento y calidad verificada.",
+    "visitSite": "Demo en vivo",
+    "viewRepo": "Repositorio",
+    "internalSystem": "Proyecto privado · Arquitectura",
+    "challengesLabel": "Reto técnico resuelto",
+    "types": {
+      "system": "SISTEMA",
+      "web": "WEB",
+      "platform": "PLATAFORMA",
+      "mobile": "MÓVIL"
+    },
+    "items": {
+      "vetClinic": {
+        "title": "Sistema Integral de Gestión Veterinaria",
+        "client": "Clínica Veterinaria Dra. Ana María Camacaro",
+        "category": "SISTEMA CLÍNICO · +18 MÓDULOS",
+        "description": "Sistema full-stack de más de 18 módulos operativos con control de acceso basado en roles (RBAC), localización en 10 idiomas, reportes PDF/Excel, tours guiados interactivos, chatbot de triaje con IA y suite verificada con Pytest y Locust.",
+        "challenges": "Orquestación de permisos granulares por rol, generación asíncrona de reportes, triaje asistido por IA y validación de concurrencia/integración mediante Pytest y Locust."
+      },
+      "aprendeTesting": {
+        "title": "Aprende Testing",
+        "client": "Plataforma Educativa QA",
+        "category": "EDTECH · AUTOMATIZACIÓN & QA",
+        "description": "Plataforma educativa interactiva enfocada en aseguramiento de la calidad de software, pruebas automatizadas con Pytest y buenas prácticas de ingeniería.",
+        "challenges": "Diseño de rutas prácticas interactivas con Astro y React que enseñan pirámide de pruebas, aserciones en Pytest y flujo de calidad con mínimo tiempo de carga."
+      },
+      "psychDept": {
+        "title": "Gestión Integral — Departamento Psicológico",
+        "client": "Sala de Armas Jacinto Lara",
+        "category": "PLATAFORMA INSTITUCIONAL · END-TO-END",
+        "description": "Plataforma web completa desarrollada de extremo a extremo para la gestión de expedientes clínicos, seguimiento evolutivo de pacientes y reportes administrativos.",
+        "challenges": "Estructuración de base de datos relacional para historiales clínicos, trazabilidad de citas y reportería administrativa en tiempo real."
+      },
+      "mobileApp": {
+        "title": "App Móvil Multiplataforma con API REST",
+        "client": "Prototipo Funcional · React Native",
+        "category": "DESARROLLO MÓVIL · IOS & ANDROID",
+        "description": "Prototipo funcional de aplicación móvil multiplataforma construida con React Native y TypeScript, con navegación nativa, gestión de estado y sincronización en tiempo real con backend FastAPI.",
+        "challenges": "Arquitectura de hooks reutilizables para consumo resiliente de endpoints REST, manejo de caché local y experiencia fluida entre pantallas nativas."
+      }
+    }
+  },
+  "stack": {
+    "eyebrow": "ECOSISTEMA TÉCNICO",
+    "title": "Stack Full-Stack & QA",
+    "subtitle": "Tecnologías reales que domino para construir APIs robustas, bases de datos relacionales, aplicaciones web/móviles y pruebas automatizadas.",
+    "categories": {
+      "backend": "Backend & APIs",
+      "database": "Bases de Datos",
+      "frontend": "Frontend & Móvil",
+      "qa": "QA & Testing"
+    }
+  },
+  "about": {
+    "eyebrow": "PERFIL & FORMACIÓN",
+    "title": "Ingeniería modular con foco en calidad",
+    "lead": "Soy Técnico Superior Universitario (TSU) en Informática y estudiante de último año de Ingeniería en Informática.",
+    "body": "Mi enfoque se centra en el diseño de sistemas modulares, escalables y mantenibles aplicando principios DRY y separación clara de responsabilidades. Desarrollo soluciones Full-Stack (web y móvil) respaldadas por bases de datos SQL optimizadas y aseguramiento de la calidad mediante pruebas automatizadas y de carga.",
+    "highlights": [
+      {
+        "label": "Formación Académica",
+        "value": "TSU en Informática · Último año de Ingeniería en Informática"
+      },
+      {
+        "label": "Arquitectura & Full-Stack",
+        "value": "Sistemas modulares, principios DRY, web y desarrollo móvil"
+      },
+      {
+        "label": "Aseguramiento de Calidad",
+        "value": "Pruebas automatizadas con Pytest, carga con Locust y validación API"
+      }
+    ],
+    "timelineTitle": "Trayectoria Académica & Profesional",
+    "timeline": [
+      {
+        "period": "ETAPA 01 · TÍTULO",
+        "title": "Graduado como TSU en Informática",
+        "detail": "Fundamentos sólidos en programación estructurada, modelado de bases de datos relacionales y desarrollo de software."
+      },
+      {
+        "period": "ETAPA 02 · PRODUCCIÓN",
+        "title": "Sistemas Reales en Producción",
+        "detail": "Desarrollo Full-Stack de plataformas institucionales y clínicas de extremo a extremo (Clínica Veterinaria, Sala de Armas Jacinto Lara, Aprende Testing) aplicando pruebas automatizadas y de carga."
+      },
+      {
+        "period": "ETAPA 03 · ACTUALIDAD",
+        "title": "Último Año de Ingeniería en Informática",
+        "detail": "Especialización en arquitectura de software escalable, código limpio (DRY), desarrollo web/móvil y aseguramiento de la calidad."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "CONECTEMOS",
+    "title": "¿Construimos algo sólido?",
+    "subtitle": "Disponible para proyectos Full-Stack (web/móvil), roles de desarrollo y aseguramiento de la calidad (QA).",
+    "emailLabel": "Correo directo",
+    "copyButton": "Copiar correo",
+    "copiedButton": "¡Copiado!",
+    "downloadCv": "Descargar CV (PDF)",
+    "socialsLabel": "Enlaces profesionales"
+  },
+  "footer": {
+    "status": "Disponible para oportunidades y proyectos",
+    "backToTop": "Volver arriba",
+    "rights": "Todos los derechos reservados."
+  }
+}

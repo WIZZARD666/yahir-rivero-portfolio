@@ -1,0 +1,26 @@
+---
+interface Props {
+  label: string;
+  variant?: 'cobalt' | 'lemon' | 'subtle';
+}
+
+const { label, variant = 'subtle' } = Astro.props;
+
+const styles = {
+  cobalt:
+    'border-[#0B63F6]/45 bg-[#0B63F6]/15 text-[#93C5FD]',
+  lemon:
+    'border-[#F5FF00]/45 bg-[#F5FF00]/10 text-[#F5FF00]',
+  subtle:
+    'border-white/15 bg-white/[0.05] text-zinc-200',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-full border px-3 py-1 font-mono text-xs tracking-wide transition-colors',
+    styles[variant],
+  ]}
+>
+  {label}
+</span>

@@ -1,0 +1,78 @@
+---
+import { CheckCircle2, Database, Server, Smartphone } from 'lucide-react';
+import { STACK_CATEGORIES } from '../../data/stack';
+import { getDictionary } from '../../i18n/utils';
+import GlassCard from '../ui/GlassCard.astro';
+import TechBadge from '../ui/TechBadge.astro';
+
+const t = getDictionary('es').stack;
+
+const categoryIcons = {
+  backend: Server,
+  database: Database,
+  frontend: Smartphone,
+  qa: CheckCircle2,
+};
+---
+
+<section id="stack-section" class="relative py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div data-gsap-reveal class="mb-10 sm:mb-12 max-w-2xl">
+      <p
+        class="font-mono text-xs uppercase tracking-[0.22em] text-[#0B63F6]"
+        data-i18n="stack.eyebrow"
+      >
+        {t.eyebrow}
+      </p>
+      <h2
+        class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-white"
+        data-i18n="stack.title"
+      >
+        {t.title}
+      </h2>
+      <p
+        class="mt-4 text-base text-zinc-300 leading-relaxed"
+        data-i18n="stack.subtitle"
+      >
+        {t.subtitle}
+      </p>
+    </div>
+
+    <div data-gsap-grid class="grid gap-6 md:grid-cols-2">
+      {
+        STACK_CATEGORIES.map((category) => {
+          const Icon = categoryIcons[category.id];
+          const isCobalt = category.accent === 'cobalt';
+
+          return (
+            <GlassCard accent={category.accent} stagger class="p-6 sm:p-7">
+              <div class="mb-5 flex items-center gap-3">
+                <div
+                  class={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                    isCobalt
+                      ? 'border-[#0B63F6]/50 bg-[#0B63F6]/15 text-[#93C5FD]'
+                      : 'border-[#F5FF00]/50 bg-[#F5FF00]/12 text-[#F5FF00]'
+                  }`}
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3
+                  class="text-lg font-bold text-white"
+                  data-i18n={category.i18nTitleKey}
+                >
+                  {t.categories[category.id]}
+                </h3>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                {category.items.map((item) => (
+                  <TechBadge label={item} variant={category.accent} />
+                ))}
+              </div>
+            </GlassCard>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

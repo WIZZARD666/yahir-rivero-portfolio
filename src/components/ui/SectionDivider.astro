@@ -1,0 +1,27 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  i18nKey?: string;
+}
+
+const { index, label, i18nKey } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+>
+  <div class="flex items-center gap-4 py-2">
+    <span class="font-mono text-[11px] font-bold tracking-[0.22em] text-[#F5FF00]">
+      {index} //
+    </span>
+    <span
+      data-i18n={i18nKey}
+      class="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500"
+    >
+      {label}
+    </span>
+    <div class="h-px flex-1 bg-gradient-to-r from-[#0B63F6]/50 via-[#F5FF00]/35 to-transparent" />
+  </div>
+</div>

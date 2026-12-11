@@ -1,0 +1,137 @@
+---
+import { CheckCircle2, GraduationCap, Layers } from 'lucide-react';
+import { getDictionary } from '../../i18n/utils';
+import GlassCard from '../ui/GlassCard.astro';
+
+const t = getDictionary('es').about;
+const highlightIcons = [GraduationCap, Layers, CheckCircle2];
+---
+
+<section id="about-section" class="relative py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div data-gsap-reveal class="lg:col-span-6">
+        <p
+          class="font-mono text-xs uppercase tracking-[0.22em] text-[#F5FF00]"
+          data-i18n="about.eyebrow"
+        >
+          {t.eyebrow}
+        </p>
+        <h2
+          class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-white"
+          data-i18n="about.title"
+        >
+          {t.title}
+        </h2>
+        <p
+          class="mt-5 text-lg font-semibold leading-relaxed text-white"
+          data-i18n="about.lead"
+        >
+          {t.lead}
+        </p>
+        <p
+          class="mt-4 text-base leading-relaxed text-zinc-300"
+          data-i18n="about.body"
+        >
+          {t.body}
+        </p>
+      </div>
+
+      <div data-gsap-grid class="space-y-4 lg:col-span-6">
+        {
+          t.highlights.map((item, idx) => {
+            const Icon = highlightIcons[idx % highlightIcons.length];
+            const accent = idx % 2 === 0 ? 'cobalt' : 'lemon';
+
+            return (
+              <GlassCard accent={accent} stagger class="flex items-start gap-4 p-5 sm:p-6">
+                <div
+                  class={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
+                    accent === 'cobalt'
+                      ? 'border-[#0B63F6]/50 bg-[#0B63F6]/15 text-[#93C5FD]'
+                      : 'border-[#F5FF00]/50 bg-[#F5FF00]/12 text-[#F5FF00]'
+                  }`}
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p
+                    class="font-mono text-xs uppercase tracking-wider text-zinc-400"
+                    data-i18n={`about.highlights.${idx}.label`}
+                  >
+                    {item.label}
+                  </p>
+                  <p
+                    class="mt-1 text-base font-bold text-white"
+                    data-i18n={`about.highlights.${idx}.value`}
+                  >
+                    {item.value}
+                  </p>
+                </div>
+              </GlassCard>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Academic & Engineering Timeline -->
+    <div data-gsap-reveal class="mt-12 sm:mt-14">
+      <p
+        class="mb-6 font-mono text-xs uppercase tracking-[0.22em] text-[#0B63F6]"
+        data-i18n="about.timelineTitle"
+      >
+        {t.timelineTitle}
+      </p>
+
+      <div data-gsap-grid class="relative grid gap-5 md:grid-cols-3">
+        {
+          t.timeline.map((step, idx) => {
+            const isLast = idx === t.timeline.length - 1;
+            const accent = idx % 2 === 0 ? 'cobalt' : 'lemon';
+
+            return (
+              <GlassCard
+                accent={accent}
+                stagger
+                class="group relative p-5 sm:p-6"
+              >
+                <div class="mb-3 flex items-center justify-between gap-2">
+                  <span
+                    data-i18n={`about.timeline.${idx}.period`}
+                    class={`font-mono text-[10px] font-bold uppercase tracking-[0.18em] ${
+                      isLast ? 'text-[#F5FF00]' : 'text-[#93C5FD]'
+                    }`}
+                  >
+                    {step.period}
+                  </span>
+                  <span
+                    class={`h-2.5 w-2.5 rounded-full ${
+                      isLast
+                        ? 'bg-[#F5FF00] shadow-[0_0_12px_#F5FF00]'
+                        : 'bg-[#0B63F6] shadow-[0_0_10px_#0B63F6]'
+                    }`}
+                  />
+                </div>
+
+                <h3
+                  class="text-base sm:text-lg font-extrabold text-white group-hover:text-[#F5FF00] transition-colors"
+                  data-i18n={`about.timeline.${idx}.title`}
+                >
+                  {step.title}
+                </h3>
+
+                <p
+                  class="mt-2 text-sm leading-relaxed text-zinc-300"
+                  data-i18n={`about.timeline.${idx}.detail`}
+                >
+                  {step.detail}
+                </p>
+              </GlassCard>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>

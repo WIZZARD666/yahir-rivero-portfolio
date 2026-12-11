@@ -1,0 +1,43 @@
+---
+interface Props {
+  accent?: 'cobalt' | 'lemon' | 'neutral';
+  class?: string;
+  as?: 'article' | 'div' | 'section';
+  stagger?: boolean;
+}
+
+const {
+  accent = 'neutral',
+  class: className = '',
+  as: Tag = 'div',
+  stagger = false,
+} = Astro.props;
+
+const accentBorders = {
+  cobalt:
+    'hover:border-[#0B63F6]/70 hover:shadow-[0_12px_40px_-10px_rgba(11,99,246,0.38)]',
+  lemon:
+    'hover:border-[#F5FF00]/75 hover:shadow-[0_12px_40px_-10px_rgba(245,255,0,0.28)]',
+  neutral:
+    'hover:border-white/30 hover:shadow-[0_12px_40px_-12px_rgba(11,99,246,0.2)]',
+};
+
+const spotlightColors = {
+  cobalt: 'rgba(11, 99, 246, 0.18)',
+  lemon: 'rgba(245, 255, 0, 0.13)',
+  neutral: 'rgba(11, 99, 246, 0.12)',
+};
+---
+
+<Tag
+  data-spotlight
+  data-gsap-stagger={stagger ? '' : undefined}
+  style={`--spotlight-color: ${spotlightColors[accent]};`}
+  class:list={[
+    'spotlight-card relative overflow-hidden rounded-2xl border border-white/12 bg-white/[0.04] backdrop-blur-xl transition-all duration-300',
+    accentBorders[accent],
+    className,
+  ]}
+>
+  <slot />
+</Tag>

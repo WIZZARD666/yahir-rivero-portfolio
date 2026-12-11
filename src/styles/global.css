@@ -1,1 +1,137 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cobalt: #0B63F6;
+  --color-lemon: #F5FF00;
+  --color-lemon-warm: #FFE600;
+  --color-obsidian: #050507;
+}
+
+:root {
+  color-scheme: dark;
+  --yr-bg: #050507;
+  --yr-cobalt: #0B63F6;
+  --yr-lemon: #F5FF00;
+  --yr-lemon-glow: rgba(245, 255, 0, 0.32);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--yr-bg);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  color: #f4f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+:where(a:any-link, button):focus-visible {
+  outline: 3px solid var(--yr-lemon);
+  outline-offset: 3px;
+}
+
+/* Neon Lemon Accent Utilities */
+.neon-lemon-btn {
+  background-color: #f5ff00;
+  color: #050507;
+  box-shadow: 0 0 22px rgba(245, 255, 0, 0.34);
+}
+
+.neon-lemon-btn:hover {
+  background-color: #faff5c;
+  box-shadow: 0 0 30px rgba(245, 255, 0, 0.52);
+}
+
+/* Spotlight Radial Glow on GlassCard */
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight-color, rgba(11, 99, 246, 0.15)),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Visually hidden utility (accessible skip links & live regions) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Continuous 3D Project Carousel */
+@keyframes yr-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+.carousel-3d-track {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-3d-track {
+    animation: yr-marquee 32s linear infinite;
+  }
+
+  .carousel-3d-viewport:hover .carousel-3d-track,
+  .carousel-3d-track.is-paused {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-3d-viewport {
+    overflow-x: auto;
+  }
+}
+
+.carousel-3d-card {
+  transform: rotateY(-6deg) translateZ(0);
+}
+
+.carousel-3d-card:hover {
+  transform: rotateY(0deg) translateY(-6px) scale(1.02);
+}

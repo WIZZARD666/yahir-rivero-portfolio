@@ -1,0 +1,149 @@
+---
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { SITE_CONFIG } from '../../config/site';
+import { getDictionary } from '../../i18n/utils';
+import Hero3DScene from '../three/Hero3DScene';
+
+const t = getDictionary('es').hero;
+---
+
+<section
+  id="hero-section"
+  class="relative flex min-h-[88svh] sm:min-h-[92svh] items-center overflow-x-hidden overflow-y-hidden pt-24 pb-10 sm:pt-28 sm:pb-12"
+>
+  <!-- Interactive Three.js 3D Backdrop -->
+  <div class="absolute inset-0 h-full w-full opacity-75 sm:opacity-100">
+    <Hero3DScene client:only="react" />
+  </div>
+
+  <!-- Subtle Radial Ambient Glows (Cobalt & Neon Lemon) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-28 -left-28 h-[300px] w-[300px] sm:h-[420px] sm:w-[420px] rounded-full bg-[#0B63F6]/20 blur-[110px]"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-28 -right-20 h-[280px] w-[280px] sm:h-[380px] sm:w-[380px] rounded-full bg-[#F5FF00]/14 blur-[120px]"
+  />
+
+  <!-- Dark gradient scrim on small screens so foreground text always stays sharp -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050507]/55 via-transparent to-[#050507]/85 md:hidden"
+  />
+
+  <!-- Foreground Editorial Content -->
+  <div class="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Top Metadata Row -->
+    <div
+      data-gsap-hero
+      class="mb-6 sm:mb-10 flex flex-wrap items-center justify-between gap-2 sm:gap-4 border-b border-white/10 pb-3 sm:pb-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-zinc-400"
+    >
+      <span data-i18n="hero.tagPortfolio">{t.tagPortfolio}</span>
+      <span class="hidden md:inline text-zinc-300" data-i18n="hero.tagRole">
+        {t.tagRole}
+      </span>
+      <span class="inline-flex items-center gap-2 text-zinc-200">
+        <span class="h-2 w-2 rounded-full bg-[#F5FF00] shadow-[0_0_12px_#F5FF00]" />
+        <span data-i18n="hero.tagStatus">{t.tagStatus}</span>
+      </span>
+    </div>
+
+    <!-- Main Display Name + Portrait Slot (Always side-by-side on mobile, tablet & desktop) -->
+    <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:gap-6 lg:gap-10">
+      <div class="min-w-0">
+        <h1
+          data-gsap-hero
+          class="font-sans text-[clamp(1.95rem,7.8vw,7.4rem)] font-extrabold leading-[0.92] tracking-[-0.04em] text-white select-none"
+        >
+          <span class="block" data-i18n="hero.firstName">{t.firstName}</span>
+          <span class="block bg-gradient-to-r from-white via-[#93C5FD] to-[#F5FF00] bg-clip-text text-transparent">
+            <span data-i18n="hero.lastName">{t.lastName}</span>
+          </span>
+        </h1>
+      </div>
+
+      <!-- Glass Portrait Frame with Cobalt/Neon-Yellow Backdrop & Bottom Fade Mask -->
+      <div
+        data-gsap-hero
+        class="pointer-events-auto justify-self-end w-24 sm:w-36 md:w-44 lg:w-56 overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-[2rem] border border-white/15 bg-white/[0.04] p-1 sm:p-1.5 lg:p-2 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
+      >
+        <div class="relative aspect-[4/4.6] overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-[1.5rem] bg-[#070A12]">
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(11,99,246,0.42),transparent_65%),radial-gradient(circle_at_85%_85%,rgba(245,255,0,0.22),transparent_60%)]"
+          />
+          <img
+            src={SITE_CONFIG.brand.portraitPath}
+            alt={t.portraitAlt}
+            data-i18n-alt="hero.portraitAlt"
+            width="240"
+            height="276"
+            style="-webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%); mask-image: linear-gradient(to bottom, black 75%, transparent 100%);"
+            class="relative z-10 h-full w-full object-contain object-bottom"
+          />
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 z-20 ring-1 ring-inset ring-white/10 rounded-xl sm:rounded-2xl lg:rounded-[1.5rem]"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Role, Value Prop & CTAs -->
+    <div
+      data-gsap-hero
+      class="mt-8 sm:mt-12 grid items-end gap-6 sm:gap-8 border-t border-white/10 pt-6 sm:pt-8 md:grid-cols-12"
+    >
+      <div class="min-w-0 md:col-span-5">
+        <p
+          class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#F5FF00]"
+          data-i18n="hero.roleLabel"
+        >
+          {t.roleLabel}
+        </p>
+        <p
+          class="mt-1.5 sm:mt-2 text-sm sm:text-lg font-bold leading-snug text-white"
+          data-i18n="hero.roleTitle"
+        >
+          {t.roleTitle}
+        </p>
+      </div>
+
+      <div class="min-w-0 md:col-span-4">
+        <p
+          class="text-sm sm:text-base leading-relaxed text-zinc-300"
+          data-i18n="hero.subtitle"
+        >
+          {t.subtitle}
+        </p>
+      </div>
+
+      <div class="pointer-events-auto flex flex-wrap gap-3 md:col-span-3 md:justify-end">
+        <a
+          href="#projects-section"
+          class="neon-lemon-btn inline-flex min-h-11 flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-transform duration-200 hover:scale-[1.03]"
+        >
+          <span data-i18n="hero.ctaProjects">{t.ctaProjects}</span>
+          <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+
+        <a
+          href="#contact-section"
+          class="inline-flex min-h-11 flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full border border-[#0B63F6]/70 bg-[#0B63F6]/20 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:bg-[#0B63F6]/40"
+        >
+          <span data-i18n="hero.ctaContact">{t.ctaContact}</span>
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <p
+      data-gsap-hero
+      class="mt-6 sm:mt-8 text-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-zinc-500"
+      data-i18n="hero.scrollHint"
+    >
+      {t.scrollHint}
+    </p>
+  </div>
+</section>

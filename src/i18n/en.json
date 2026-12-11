@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "title": "Yahir Rivero — Full-Stack Developer & QA Engineer",
+    "description": "Portfolio of Yahir Rivero: IT Associate (TSU) and final-year Computer Engineering student. Clean architecture, scalable systems, and software quality assurance."
+  },
+  "nav": {
+    "skipToContent": "Skip to main content",
+    "work": "Showcase",
+    "projects": "Projects",
+    "stack": "Stack",
+    "about": "About",
+    "contact": "Contact",
+    "cvLabel": "CV",
+    "cvAria": "Download resume in PDF",
+    "letsTalk": "Let's Talk",
+    "langToggleAria": "Switch language to Spanish"
+  },
+  "hero": {
+    "tagPortfolio": "PORTFOLIO — 2026",
+    "tagRole": "FULL-STACK · QA ENGINEER",
+    "tagStatus": "AVAILABLE · REMOTE",
+    "firstName": "YAHIR",
+    "lastName": "RIVERO",
+    "roleLabel": "ROLE",
+    "roleTitle": "IT Associate (TSU) & Final-Year Computer Engineering Student — Full-Stack & QA",
+    "subtitle": "I engineer scalable web and mobile systems with clean architecture, modular code, and verified quality assurance.",
+    "ctaProjects": "View projects",
+    "ctaContact": "Get in touch",
+    "scrollHint": "Scroll or move cursor over the 3D scene",
+    "portraitAlt": "Professional portrait of Yahir Rivero"
+  },
+  "showcase": {
+    "eyebrow": "PROJECT SHOWCASE",
+    "title": "Production Architectures",
+    "subtitle": "Visual walkthrough of the clinical systems, institutional platforms, mobile apps, and educational environments I have designed.",
+    "pauseLabel": "Pause showcase",
+    "playLabel": "Resume showcase"
+  },
+  "projects": {
+    "eyebrow": "SELECTED WORK",
+    "title": "Featured Projects",
+    "subtitle": "Production systems, educational platforms, and mobile prototypes built around modularity, performance, and verified quality.",
+    "visitSite": "Live Demo",
+    "viewRepo": "Repository",
+    "internalSystem": "Private project · Architecture",
+    "challengesLabel": "Key engineering challenge",
+    "types": {
+      "system": "SYSTEM",
+      "web": "WEB",
+      "platform": "PLATFORM",
+      "mobile": "MOBILE"
+    },
+    "items": {
+      "vetClinic": {
+        "title": "Comprehensive Veterinary Management System",
+        "client": "Clínica Veterinaria Dra. Ana María Camacaro",
+        "category": "CLINICAL SYSTEM · 18+ MODULES",
+        "description": "Full-stack system featuring 18+ operational modules, role-based access control (RBAC), 10-language localization, PDF/Excel reports, interactive guided tours, an AI symptom triage chatbot, and a verified Pytest + Locust test suite.",
+        "challenges": "Granular RBAC permission orchestration, async clinical reporting, AI-assisted triage workflows, and unit/integration/load validation via Pytest and Locust."
+      },
+      "aprendeTesting": {
+        "title": "Aprende Testing",
+        "client": "QA Educational Platform",
+        "category": "EDTECH · AUTOMATION & QA",
+        "description": "Interactive educational platform focused on software quality assurance, automated testing with Pytest, and software engineering best practices.",
+        "challenges": "Interactive learning tracks built with Astro and React teaching the testing pyramid, Pytest assertions, and QA workflows with minimal load times."
+      },
+      "psychDept": {
+        "title": "Integral Management — Psychological Department",
+        "client": "Sala de Armas Jacinto Lara",
+        "category": "INSTITUTIONAL PLATFORM · END-TO-END",
+        "description": "Complete end-to-end web platform built for clinical record management, patient progress tracking, and executive administrative reporting.",
+        "challenges": "Relational database structuring for clinical files, appointment traceability, and real-time administrative reporting."
+      },
+      "mobileApp": {
+        "title": "Cross-Platform Mobile App with REST API",
+        "client": "Functional Prototype · React Native",
+        "category": "MOBILE DEVELOPMENT · IOS & ANDROID",
+        "description": "Functional cross-platform mobile prototype built with React Native and TypeScript, featuring native navigation, state management, and real-time FastAPI REST synchronization.",
+        "challenges": "Reusable hook architecture for resilient REST consumption, local state caching, and smooth transitions across native screens."
+      }
+    }
+  },
+  "stack": {
+    "eyebrow": "TECHNICAL ECOSYSTEM",
+    "title": "Full-Stack & QA Stack",
+    "subtitle": "Core technologies I master to build resilient APIs, relational databases, web/mobile applications, and automated test suites.",
+    "categories": {
+      "backend": "Backend & APIs",
+      "database": "Databases",
+      "frontend": "Frontend & Mobile",
+      "qa": "QA & Testing"
+    }
+  },
+  "about": {
+    "eyebrow": "PROFILE & EDUCATION",
+    "title": "Modular engineering with a quality mindset",
+    "lead": "I hold an Associate Degree (TSU) in Informatics and am currently in the final year of my Bachelor's in Computer Engineering.",
+    "body": "My focus is designing modular, scalable, and maintainable systems applying DRY principles and clear separation of concerns. I build Full-Stack solutions (web and mobile) backed by optimized SQL databases and quality assurance through automated and load testing.",
+    "highlights": [
+      {
+        "label": "Academic Background",
+        "value": "IT Associate (TSU) · Final-Year Computer Engineering"
+      },
+      {
+        "label": "Architecture & Full-Stack",
+        "value": "Modular systems, DRY principles, web & mobile development"
+      },
+      {
+        "label": "Quality Assurance",
+        "value": "Automated testing with Pytest, load testing (Locust) & API checks"
+      }
+    ],
+    "timelineTitle": "Academic & Engineering Timeline",
+    "timeline": [
+      {
+        "period": "STAGE 01 · DEGREE",
+        "title": "Graduated as IT Associate (TSU)",
+        "detail": "Strong foundations in structured programming, relational database design, and software development."
+      },
+      {
+        "period": "STAGE 02 · PRODUCTION",
+        "title": "Real-World Systems in Production",
+        "detail": "End-to-end Full-Stack delivery of clinical and institutional platforms (Veterinary Clinic, Sala de Armas Jacinto Lara, Aprende Testing) backed by automated and load testing."
+      },
+      {
+        "period": "STAGE 03 · PRESENT",
+        "title": "Final-Year Computer Engineering",
+        "detail": "Specializing in scalable software architecture, clean code (DRY), web/mobile development, and quality assurance."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "LET'S CONNECT",
+    "title": "Ready to build something solid?",
+    "subtitle": "Available for Full-Stack (web/mobile) projects, software engineering roles, and QA engagements.",
+    "emailLabel": "Direct email",
+    "copyButton": "Copy email",
+    "copiedButton": "Copied!",
+    "downloadCv": "Download CV (PDF)",
+    "socialsLabel": "Professional links"
+  },
+  "footer": {
+    "status": "Available for opportunities and projects",
+    "backToTop": "Back to top",
+    "rights": "All rights reserved."
+  }
+}
