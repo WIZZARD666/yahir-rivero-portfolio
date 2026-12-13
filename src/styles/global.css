@@ -97,37 +97,16 @@ body {
   white-space: nowrap !important;
 }
 
+/* Hide horizontal scrollbar for touch-scrollable carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Continuous 3D Project Carousel */
-@keyframes yr-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-33.3333%, 0, 0);
-  }
-}
-
-.carousel-3d-track {
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .carousel-3d-track {
-    animation: yr-marquee 32s linear infinite;
-  }
-
-  .carousel-3d-viewport:hover .carousel-3d-track,
-  .carousel-3d-track.is-paused {
-    animation-play-state: paused;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel-3d-viewport {
-    overflow-x: auto;
-  }
-}
-
 .carousel-3d-card {
   transform: rotateY(-6deg) translateZ(0);
 }

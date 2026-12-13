@@ -5,23 +5,40 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
- * Pre-decodes lazy images during browser idle time so scrolling into
- * heavy project cards never stalls the main thread.
+ * Pre-decodes images during browser idle time so scrolling into
+ * heavy .webp project cards never stalls the main thread.
  */
 function warmUpImages(): void {
-  const decodeAll = () => {
-    const images = document.querySelectorAll<HTMLImageElement>('img[src]');
-    images.forEach((img) => {
-      if (img.src && !img.complete && typeof img.decode === 'function') {
-        img.decode().catch(() => {});
-      }
-    });
+  const decodeQueue = () => {
+    const images = Array.from(document.querySelectorAll<HTMLImageElement>('img[src]')).filter(
+      (img) => typeof img.decode === 'function' && (img.src.endsWith('.webp') || img.complete)
+    );
+
+    let idx = 0;
+    const step = () => {
+      if (idx >= images.length) return;
+      const img = images[idx++];
+      img
+        .decode()
+        .catch(() => {})
+        .finally(() => {
+          if (idx < images.length) {
+            if (typeof window.requestIdleCallback === 'function') {
+              window.requestIdleCallback(step, { timeout: 1000 });
+            } else {
+              globalThis.setTimeout(step, 32);
+            }
+          }
+        });
+    };
+
+    step();
   };
 
   if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(decodeAll, { timeout: 2000 });
+    window.requestIdleCallback(decodeQueue, { timeout: 2000 });
   } else {
-    globalThis.setTimeout(decodeAll, 600);
+    globalThis.setTimeout(decodeQueue, 400);
   }
 }
 
@@ -45,17 +62,24 @@ export function initPortfolioAnimations(): () => void {
 
   warmUpImages();
 
+  const isMobile = window.innerWidth < 768;
+  const startTrigger = isMobile ? 'top 92%' : 'top 90%';
+  const revealOffsetY = isMobile ? 14 : 16;
+  const cardOffsetY = isMobile ? 14 : 18;
+  const animDuration = isMobile ? 0.5 : 0.55;
+  const foldThreshold = isMobile ? 0.92 : 0.94;
+
   const ctx = gsap.context(() => {
     // Immediate Hero entrance
     if (heroItems.length) {
       gsap.fromTo(
         heroItems,
-        { y: 18, opacity: 0 },
+        { y: isMobile ? 14 : 18, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.07,
+          duration: isMobile ? 0.5 : 0.65,
+          stagger: isMobile ? 0.05 : 0.07,
           ease: 'power2.out',
           force3D: true,
         }
@@ -65,20 +89,20 @@ export function initPortfolioAnimations(): () => void {
     // Section headers: smooth, early GPU entrance
     revealItems.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      const isBelowFold = rect.top > window.innerHeight * 0.94;
+      const isBelowFold = rect.top > window.innerHeight * foldThreshold;
       if (isBelowFold) {
-        gsap.set(el, { y: 16, opacity: 0, force3D: true });
+        gsap.set(el, { y: revealOffsetY, opacity: 0, force3D: true });
       }
 
       ScrollTrigger.create({
         trigger: el,
-        start: 'top 90%',
+        start: startTrigger,
         once: true,
         onEnter: () => {
           gsap.to(el, {
             y: 0,
             opacity: 1,
-            duration: 0.55,
+            duration: animDuration,
             ease: 'power2.out',
             force3D: true,
             overwrite: 'auto',
@@ -87,26 +111,52 @@ export function initPortfolioAnimations(): () => void {
       });
     });
 
-    // Staggered card grids
+    // Card grids: per-card progressive trigger on mobile, staggered batch on desktop
     grids.forEach((grid) => {
       const cards = grid.querySelectorAll<HTMLElement>('[data-gsap-stagger]');
       if (!cards.length) return;
 
+      if (isMobile) {
+        cards.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          if (rect.top > window.innerHeight * foldThreshold) {
+            gsap.set(card, { y: cardOffsetY, opacity: 0, force3D: true });
+          }
+
+          ScrollTrigger.create({
+            trigger: card,
+            start: startTrigger,
+            once: true,
+            onEnter: () => {
+              gsap.to(card, {
+                y: 0,
+                opacity: 1,
+                duration: animDuration,
+                ease: 'power2.out',
+                force3D: true,
+                overwrite: 'auto',
+              });
+            },
+          });
+        });
+        return;
+      }
+
       const rect = grid.getBoundingClientRect();
-      const isBelowFold = rect.top > window.innerHeight * 0.94;
+      const isBelowFold = rect.top > window.innerHeight * foldThreshold;
       if (isBelowFold) {
-        gsap.set(cards, { y: 18, opacity: 0, force3D: true });
+        gsap.set(cards, { y: cardOffsetY, opacity: 0, force3D: true });
       }
 
       ScrollTrigger.create({
         trigger: grid,
-        start: 'top 90%',
+        start: startTrigger,
         once: true,
         onEnter: () => {
           gsap.to(cards, {
             y: 0,
             opacity: 1,
-            duration: 0.55,
+            duration: animDuration,
             stagger: 0.06,
             ease: 'power2.out',
             force3D: true,

@@ -1,75 +1,72 @@
 ---
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
 import { getDictionary } from '../../i18n/utils';
 
 const dict = getDictionary('es');
 const t = dict.footer;
-const nav = dict.nav;
 const year = new Date().getFullYear();
-
-const quickLinks = [
-  { href: '#showcase-section', label: nav.work, i18n: 'nav.work' },
-  { href: '#projects-section', label: nav.projects, i18n: 'nav.projects' },
-  { href: '#stack-section', label: nav.stack, i18n: 'nav.stack' },
-  { href: '#about-section', label: nav.about, i18n: 'nav.about' },
-  { href: '#contact-section', label: nav.contact, i18n: 'nav.contact' },
-];
 ---
 
-<footer class="border-t border-white/10 bg-[#040406] py-8">
-  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:px-8">
-    <!-- Brand + Availability Status -->
-    <div class="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
-      <a
-        href="#hero-section"
-        class="inline-flex items-center gap-1.5 font-mono text-sm font-bold tracking-widest text-white"
-      >
-        <span>{SITE_CONFIG.brand.name.toUpperCase()}</span>
-        <sup class="text-[10px] text-[#F5FF00]">{SITE_CONFIG.brand.yearBadge}</sup>
-      </a>
+<footer class="relative overflow-hidden border-t border-white/10 bg-[#040508]/95 backdrop-blur-2xl">
+  <!-- Architectural Glowing Top Accent -->
+  <div
+    aria-hidden="true"
+    class="mx-auto h-px w-2/3 bg-gradient-to-r from-transparent via-[#0B63F6]/70 to-transparent"
+  />
 
-      <span class="hidden sm:inline text-zinc-700" aria-hidden="true">|</span>
+  <div class="relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+      <!-- Left: Copyright + Location -->
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 font-mono text-xs text-zinc-400 md:justify-start">
+        <span>
+          © {year} {SITE_CONFIG.brand.name}. <span data-i18n="footer.rights">{t.rights}</span>
+        </span>
+        <span class="hidden text-zinc-700 sm:inline">·</span>
+        <span class="inline-flex items-center gap-1.5 text-zinc-300">
+          <MapPin className="h-3.5 w-3.5 text-[#0B63F6]" aria-hidden="true" />
+          <span>Barquisimeto, Venezuela</span>
+        </span>
+      </div>
 
-      <span class="inline-flex items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <span class="h-1.5 w-1.5 rounded-full bg-[#F5FF00] shadow-[0_0_8px_#F5FF00]" />
-        <span data-i18n="footer.status">{t.status}</span>
-      </span>
-    </div>
+      <!-- Right: Instagram + Back to Top -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://instagram.com/yahirrivero"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex min-h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-zinc-300 transition-colors hover:border-[#F5FF00]/60 hover:text-[#F5FF00]"
+        >
+          <svg
+            class="h-3.5 w-3.5 text-[#93C5FD] transition-colors group-hover:text-[#F5FF00]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+          <span>Instagram</span>
+          <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5FF00]" aria-hidden="true" />
+        </a>
 
-    <!-- Quick Internal Navigation -->
-    <nav aria-label="Footer">
-      <ul class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-        {
-          quickLinks.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                data-i18n={link.i18n}
-                class="font-mono text-[11px] uppercase tracking-wider text-zinc-400 transition-colors hover:text-[#F5FF00]"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <!-- Copyright + Back to Top -->
-    <div class="flex items-center gap-4">
-      <p class="font-mono text-[11px] text-zinc-500">
-        © {year} {SITE_CONFIG.brand.name}. <span data-i18n="footer.rights">{t.rights}</span>
-      </p>
-
-      <a
-        href="#hero-section"
-        aria-label={t.backToTop}
-        class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition-colors hover:border-[#F5FF00]/70 hover:text-[#F5FF00]"
-      >
-        <span class="hidden sm:inline" data-i18n="footer.backToTop">{t.backToTop}</span>
-        <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-      </a>
+        <a
+          href="#hero-section"
+          aria-label={t.backToTop}
+          class="group inline-flex min-h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-200 transition-all hover:border-[#F5FF00]/75 hover:bg-[#F5FF00]/10 hover:text-[#F5FF00]"
+        >
+          <span data-i18n="footer.backToTop">{t.backToTop}</span>
+          <ArrowUp
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
     </div>
   </div>
 </footer>

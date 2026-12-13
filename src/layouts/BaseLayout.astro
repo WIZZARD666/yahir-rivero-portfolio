@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE_CONFIG } from '../config/site';
 import { getDictionary } from '../i18n/utils';
 import CustomCursor from '../components/ui/CustomCursor';
+import CVPreviewModal from '../components/ui/CVPreviewModal';
 import Navbar from '../components/ui/Navbar';
 import ScrollProgress from '../components/ui/ScrollProgress.astro';
 
@@ -26,8 +27,7 @@ const ogImageUrl = Astro.site ? new URL('/og-image.svg', Astro.site).toString() 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -67,6 +67,7 @@ const ogImageUrl = Astro.site ? new URL('/og-image.svg', Astro.site).toString() 
     <ScrollProgress />
     <CustomCursor client:load />
     <Navbar client:load />
+    <CVPreviewModal client:load />
 
     <main id="main-content" tabindex="-1">
       <slot />
@@ -76,6 +77,14 @@ const ogImageUrl = Astro.site ? new URL('/og-image.svg', Astro.site).toString() 
       import { initCardSpotlight, initPortfolioAnimations } from '../utils/animations';
       initPortfolioAnimations();
       initCardSpotlight();
+
+      document.addEventListener('click', (e) => {
+        const trigger = (e.target as HTMLElement | null)?.closest('[data-open-cv]');
+        if (trigger) {
+          e.preventDefault();
+          window.dispatchEvent(new CustomEvent('yr:open-cv'));
+        }
+      });
     </script>
   </body>
 </html>

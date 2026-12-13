@@ -8,11 +8,11 @@ export interface SocialLink {
 export const SITE_CONFIG = {
   brand: {
     name: 'Yahir Rivero',
-    shortName: 'YAHIR R.',
-    yearBadge: '26',
+    shortName: 'Yahir R.',
+    yearBadge: '6',
     initials: 'YR',
     portraitPath: '/images/Yahir2.webp',
-    cvPath: '/cv-yahir-rivero.pdf',
+    cvPath: '/cv/Yahir-Rivero-CV.pdf',
   },
   contact: {
     email: 'yahirmosq0606@gmail.com',

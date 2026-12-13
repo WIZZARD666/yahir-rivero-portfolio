@@ -1,11 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../../data/projects';
 import { DEFAULT_LOCALE, getDictionary, type Locale } from '../../i18n/utils';
 
+/** Cycle duration in seconds (~1s faster than the previous 32s cycle). */
+const CYCLE_DURATION_SECONDS = 31;
+
 export default function ProjectCarousel3D() {
   const [locale, setLocale] = useState<Locale>(DEFAULT_LOCALE);
   const [paused, setPaused] = useState(false);
+
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const scrollPosRef = useRef(0);
+  const isHoveringRef = useRef(false);
+  const isTouchingRef = useRef(false);
+  const resumeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -17,6 +27,114 @@ export default function ProjectCarousel3D() {
     window.addEventListener('yr:langchange', handler);
     return () => window.removeEventListener('yr:langchange', handler);
   }, []);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const getOneSetWidth = () => track.scrollWidth / 3;
+
+    // Start in the middle set so users can swipe left or right immediately
+    const initialSetWidth = getOneSetWidth();
+    if (initialSetWidth > 0 && viewport.scrollLeft === 0) {
+      viewport.scrollLeft = initialSetWidth;
+      scrollPosRef.current = initialSetWidth;
+    }
+
+    let isInView = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInView = Boolean(entries[0]?.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(viewport);
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      const oneSet = getOneSetWidth();
+      if (
+        oneSet > 0 &&
+        !prefersReducedMotion &&
+        !paused &&
+        !isHoveringRef.current &&
+        !isTouchingRef.current &&
+        isInView &&
+        !document.hidden
+      ) {
+        const speedPxPerSec = oneSet / CYCLE_DURATION_SECONDS;
+        scrollPosRef.current += speedPxPerSec * dt;
+
+        if (scrollPosRef.current >= oneSet * 2) {
+          scrollPosRef.current -= oneSet;
+        } else if (scrollPosRef.current <= 0) {
+          scrollPosRef.current += oneSet;
+        }
+
+        viewport.scrollLeft = scrollPosRef.current;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      if (resumeTimerRef.current !== null) {
+        window.clearTimeout(resumeTimerRef.current);
+      }
+    };
+  }, [paused]);
+
+  const handleTouchStart = () => {
+    if (resumeTimerRef.current !== null) {
+      window.clearTimeout(resumeTimerRef.current);
+      resumeTimerRef.current = null;
+    }
+    isTouchingRef.current = true;
+  };
+
+  const handleTouchEnd = () => {
+    if (resumeTimerRef.current !== null) {
+      window.clearTimeout(resumeTimerRef.current);
+    }
+    resumeTimerRef.current = window.setTimeout(() => {
+      const viewport = viewportRef.current;
+      if (viewport) {
+        scrollPosRef.current = viewport.scrollLeft;
+      }
+      isTouchingRef.current = false;
+    }, 900);
+  };
+
+  const handleScroll = () => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+
+    const oneSet = track.scrollWidth / 3;
+    if (oneSet <= 0) return;
+
+    // Seamless infinite wrap during manual touch/trackpad scrolling
+    if (viewport.scrollLeft >= oneSet * 2) {
+      viewport.scrollLeft -= oneSet;
+    } else if (viewport.scrollLeft <= 2) {
+      viewport.scrollLeft += oneSet;
+    }
+
+    if (isTouchingRef.current || paused) {
+      scrollPosRef.current = viewport.scrollLeft;
+    }
+  };
 
   const dict = getDictionary(locale);
   const slides: ProjectItem[] = [...PROJECTS, ...PROJECTS, ...PROJECTS];
@@ -44,26 +162,36 @@ export default function ProjectCarousel3D() {
         </button>
       </div>
 
-      {/* 3D Perspective Stage */}
-      <div
-        className="carousel-3d-viewport relative overflow-hidden py-6"
-        style={{ perspective: '1200px' }}
-      >
+      {/* 3D Perspective Stage (Supports native touch swipe on mobile & hover pause on desktop) */}
+      <div className="relative" style={{ perspective: '1200px' }}>
         {/* Edge Fade Masks */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-28 bg-gradient-to-r from-[#050507] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-28 bg-gradient-to-r from-[#050507] to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-28 bg-gradient-to-l from-[#050507] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-28 bg-gradient-to-l from-[#050507] to-transparent"
         />
 
         <div
-          className={`carousel-3d-track flex w-max gap-6 sm:gap-8 ${
-            paused ? 'is-paused' : ''
-          }`}
+          ref={viewportRef}
+          onMouseEnter={() => {
+            isHoveringRef.current = true;
+          }}
+          onMouseLeave={() => {
+            if (viewportRef.current) {
+              scrollPosRef.current = viewportRef.current.scrollLeft;
+            }
+            isHoveringRef.current = false;
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          onScroll={handleScroll}
+          className="carousel-3d-viewport no-scrollbar relative overflow-x-auto py-6 touch-pan-x select-none"
         >
+          <div ref={trackRef} className="carousel-3d-track flex w-max gap-6 sm:gap-8 px-4 sm:px-8">
           {slides.map((project, idx) => {
             const itemDict = dict.projects.items[project.id];
             const typeLabel = dict.projects.types[project.type];
@@ -134,6 +262,7 @@ export default function ProjectCarousel3D() {
               </a>
             );
           })}
+          </div>
         </div>
       </div>
     </div>

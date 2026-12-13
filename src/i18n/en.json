@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Yahir Rivero — Full-Stack Developer & QA Engineer",
+    "title": "Portfolio Yahir Rivero — Full-Stack Developer",
     "description": "Portfolio of Yahir Rivero: IT Associate (TSU) and final-year Computer Engineering student. Clean architecture, scalable systems, and software quality assurance."
   },
   "nav": {
@@ -39,7 +39,7 @@
   "projects": {
     "eyebrow": "SELECTED WORK",
     "title": "Featured Projects",
-    "subtitle": "Production systems, educational platforms, and mobile prototypes built around modularity, performance, and verified quality.",
+    "subtitle": "Production systems, educational platforms, and mobile applications built around modularity, performance, and verified quality.",
     "visitSite": "Live Demo",
     "viewRepo": "Repository",
     "internalSystem": "Private project · Architecture",
@@ -54,30 +54,30 @@
       "vetClinic": {
         "title": "Comprehensive Veterinary Management System",
         "client": "Clínica Veterinaria Dra. Ana María Camacaro",
-        "category": "CLINICAL SYSTEM · 18+ MODULES",
-        "description": "Full-stack system featuring 18+ operational modules, role-based access control (RBAC), 10-language localization, PDF/Excel reports, interactive guided tours, an AI symptom triage chatbot, and a verified Pytest + Locust test suite.",
-        "challenges": "Granular RBAC permission orchestration, async clinical reporting, AI-assisted triage workflows, and unit/integration/load validation via Pytest and Locust."
+        "category": "CLINICAL SYSTEM · 20+ MODULES",
+        "description": "Comprehensive full-stack clinical and administrative platform spanning 20+ modules that unifies all medical and operational workflows within a single ecosystem. Powered by Artificial Intelligence through an Intelligent Triage Expert System that supports preventive diagnosis and performs geolocated epidemiological tracking across sectors of Barquisimeto, alongside PDF/Excel statistical reporting, interactive guided tours, and 5-language internationalization.",
+        "challenges": "Architecting an AI-driven expert triage engine integrated directly into the clinical workflow: every medical consultation automatically updates the patient's record and feeds analytical rules that cross-reference diagnoses with patient locations across Barquisimeto to detect epidemiological clusters, map disease incidence by zone, and trigger preventive alerts for canines and felines."
       },
       "aprendeTesting": {
-        "title": "Aprende Testing",
-        "client": "QA Educational Platform",
-        "category": "EDTECH · AUTOMATION & QA",
-        "description": "Interactive educational platform focused on software quality assurance, automated testing with Pytest, and software engineering best practices.",
-        "challenges": "Interactive learning tracks built with Astro and React teaching the testing pyramid, Pytest assertions, and QA workflows with minimal load times."
+        "title": "Aprende Testing con Python",
+        "client": "Interactive QA Educational Platform",
+        "category": "EDTECH · PYTHON & QA TESTING",
+        "description": "Interactive educational platform built to teach software testing in Python through clear, hands-on examples alongside PySer, its interactive mascot. Covers core principles, the AAA pattern, and unit, smoke, UI, performance, and acceptance tests to verify internal methods, functions, and interfaces beyond manual checks.",
+        "challenges": "Engineering a hands-on learning environment with an integrated interactive terminal and guided feedback from PySer, enabling learners to execute step-by-step test suites (AAA, unit, smoke, UI, performance, and acceptance) directly inside the platform with zero setup friction."
       },
       "psychDept": {
         "title": "Integral Management — Psychological Department",
         "client": "Sala de Armas Jacinto Lara",
-        "category": "INSTITUTIONAL PLATFORM · END-TO-END",
-        "description": "Complete end-to-end web platform built for clinical record management, patient progress tracking, and executive administrative reporting.",
-        "challenges": "Relational database structuring for clinical files, appointment traceability, and real-time administrative reporting."
+        "category": "INSTITUTIONAL PLATFORM · SPORTS PSYCHOLOGY",
+        "description": "Institutional web system developed for the psychological management of fencing athletes, centralizing their Life History, psychometric evaluations in different phases of competition and personalized treatment plans.",
+        "challenges": "Engineering a dynamic psychological assessment workflow supporting 3 distinct test types via adaptive modals (pre-, mid-, and post-competition) to identify behavioral patterns, enhance athletic performance, and prescribe targeted treatments such as breathing routines and mental conditioning."
       },
       "mobileApp": {
-        "title": "Cross-Platform Mobile App with REST API",
-        "client": "Functional Prototype · React Native",
+        "title": "Mobile App — Veterinary Clinic",
+        "client": "Clínica Veterinaria Dra. Ana María Camacaro",
         "category": "MOBILE DEVELOPMENT · IOS & ANDROID",
-        "description": "Functional cross-platform mobile prototype built with React Native and TypeScript, featuring native navigation, state management, and real-time FastAPI REST synchronization.",
-        "challenges": "Reusable hook architecture for resilient REST consumption, local state caching, and smooth transitions across native screens."
+        "description": "A multiplatform mobile application developed as a direct extension of the main clinical system, allowing the doctor to consult and manage the essential modules of Clients, Patients, Medical History, Appointments and Payments on the go.",
+        "challenges": "Synchronizing mobile operations seamlessly with the FastAPI REST backend while implementing complete authentication flows (login, registration, password recovery, and user profile) to streamline clinical record reviews and appointment tracking anywhere."
       }
     }
   },
@@ -92,43 +92,26 @@
       "qa": "QA & Testing"
     }
   },
-  "about": {
-    "eyebrow": "PROFILE & EDUCATION",
-    "title": "Modular engineering with a quality mindset",
-    "lead": "I hold an Associate Degree (TSU) in Informatics and am currently in the final year of my Bachelor's in Computer Engineering.",
-    "body": "My focus is designing modular, scalable, and maintainable systems applying DRY principles and clear separation of concerns. I build Full-Stack solutions (web and mobile) backed by optimized SQL databases and quality assurance through automated and load testing.",
-    "highlights": [
-      {
-        "label": "Academic Background",
-        "value": "IT Associate (TSU) · Final-Year Computer Engineering"
-      },
-      {
-        "label": "Architecture & Full-Stack",
-        "value": "Modular systems, DRY principles, web & mobile development"
-      },
-      {
-        "label": "Quality Assurance",
-        "value": "Automated testing with Pytest, load testing (Locust) & API checks"
-      }
-    ],
-    "timelineTitle": "Academic & Engineering Timeline",
-    "timeline": [
-      {
-        "period": "STAGE 01 · DEGREE",
-        "title": "Graduated as IT Associate (TSU)",
-        "detail": "Strong foundations in structured programming, relational database design, and software development."
-      },
-      {
-        "period": "STAGE 02 · PRODUCTION",
-        "title": "Real-World Systems in Production",
-        "detail": "End-to-end Full-Stack delivery of clinical and institutional platforms (Veterinary Clinic, Sala de Armas Jacinto Lara, Aprende Testing) backed by automated and load testing."
-      },
-      {
-        "period": "STAGE 03 · PRESENT",
-        "title": "Final-Year Computer Engineering",
-        "detail": "Specializing in scalable software architecture, clean code (DRY), web/mobile development, and quality assurance."
-      }
-    ]
+"about": {
+    "title": "About me",
+    "p1": "I'm Yahir Rivero, a software developer based in Barquisimeto. Programming caught my curiosity from a young age until I got the opportunity to study it formally at UPTAEB. What defines me most is discipline and constant learning: I never settle for the first thing I read or research—I always dig deeper out of personal growth and the drive to build better software.",
+    "p2": "What I'm proudest of so far is using code to make a real impact in my community. I built the psychological department platform for Sala de Armas to support the performance of athletes who go on to represent Venezuela, and I developed a comprehensive management system for a veterinary clinic in Barquisimeto—digitizing their daily workflow and helping prevent illnesses in pets.",
+    "p3": "Beyond building software, I genuinely enjoy teaching. I was selected as a university teaching assistant to help students with programming, and I built Aprende Testing con Python with one clear goal: offering the practical, straightforward guidance I wish I had when starting out.",
+    "education": {
+      "badge": "ACADEMIC EDUCATION",
+      "milestones": [
+        {
+          "period": "FINAL YEAR · IN PROGRESS",
+          "title": "Computer Engineering",
+          "detail": "In the final stretch of my engineering degree at UPTAEB focusing on software architecture, alongside serving as a teaching assistant in programming."
+        },
+        {
+          "period": "DEGREE EARNED",
+          "title": "IT Associate Degree (TSU)",
+          "detail": "Graduated with a hands-on foundation in programming logic, relational data modeling, and end-to-end systems development."
+        }
+      ]
+    }
   },
   "contact": {
     "eyebrow": "LET'S CONNECT",
@@ -137,11 +120,17 @@
     "emailLabel": "Direct email",
     "copyButton": "Copy email",
     "copiedButton": "Copied!",
-    "downloadCv": "Download CV (PDF)",
+    "downloadCv": "Preview & Download CV (PDF)",
     "socialsLabel": "Professional links"
   },
-  "footer": {
-    "status": "Available for opportunities and projects",
+  "cvModal": {
+    "title": "Preview",
+    "downloadBtn": "Download PDF",
+    "closeAria": "Close CV preview",
+    "fallbackHint": "Your browser does not support inline PDF embedding here. You can download it using the button below.",
+    "mobileHint": "PDF not displaying fully on mobile?"
+  },
+"footer": {
     "backToTop": "Back to top",
     "rights": "All rights reserved."
   }

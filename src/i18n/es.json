@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Yahir Rivero — Desarrollador Full-Stack & QA",
+    "title": "Portfolio Yahir Rivero — Full-Stack Developer",
     "description": "Portafolio de Yahir Rivero: TSU en Informática y estudiante de último año de Ingeniería en Informática. Arquitectura limpia, sistemas escalables y aseguramiento de la calidad."
   },
   "nav": {
@@ -39,7 +39,7 @@
   "projects": {
     "eyebrow": "TRABAJO SELECCIONADO",
     "title": "Proyectos Destacados",
-    "subtitle": "Sistemas en producción, plataformas educativas y prototipos móviles construidos bajo principios de modularidad, rendimiento y calidad verificada.",
+    "subtitle": "Sistemas en producción, plataformas educativas y aplicaciones móviles construidas bajo principios de modularidad, rendimiento y calidad verificada.",
     "visitSite": "Demo en vivo",
     "viewRepo": "Repositorio",
     "internalSystem": "Proyecto privado · Arquitectura",
@@ -54,30 +54,30 @@
       "vetClinic": {
         "title": "Sistema Integral de Gestión Veterinaria",
         "client": "Clínica Veterinaria Dra. Ana María Camacaro",
-        "category": "SISTEMA CLÍNICO · +18 MÓDULOS",
-        "description": "Sistema full-stack de más de 18 módulos operativos con control de acceso basado en roles (RBAC), localización en 10 idiomas, reportes PDF/Excel, tours guiados interactivos, chatbot de triaje con IA y suite verificada con Pytest y Locust.",
-        "challenges": "Orquestación de permisos granulares por rol, generación asíncrona de reportes, triaje asistido por IA y validación de concurrencia/integración mediante Pytest y Locust."
+        "category": "SISTEMA CLÍNICO · +20 MÓDULOS",
+        "description": "Plataforma clínica y administrativa full-stack de más de 20 módulos que unifica toda la operación médica y operativa de la clínica en un solo ecosistema. Incorpora Inteligencia Artificial mediante un Sistema Experto de Triaje Inteligente capaz de asistir diagnósticos preventivos y ejecutar control epidemiológico por zonas y sectores de Barquisimeto, además de reportes estadísticos en PDF/Excel, tours guiados interactivos e internacionalización en 5 idiomas.",
+        "challenges": "Diseñar el motor de Inteligencia Artificial y triaje experto conectado en tiempo real al flujo médico, cada consulta actualiza automáticamente la historia clínica y alimenta modelos de análisis que cruzan diagnósticos con la ubicación geográfica de los pacientes en Barquisimeto para detectar focos epidemiológicos, mapear incidencia de enfermedades por sector y emitir alertas preventivas en caninos y felinos."
       },
       "aprendeTesting": {
-        "title": "Aprende Testing",
-        "client": "Plataforma Educativa QA",
-        "category": "EDTECH · AUTOMATIZACIÓN & QA",
-        "description": "Plataforma educativa interactiva enfocada en aseguramiento de la calidad de software, pruebas automatizadas con Pytest y buenas prácticas de ingeniería.",
-        "challenges": "Diseño de rutas prácticas interactivas con Astro y React que enseñan pirámide de pruebas, aserciones en Pytest y flujo de calidad con mínimo tiempo de carga."
+        "title": "Aprende Testing con Python",
+        "client": "Plataforma Educativa Interactiva de QA",
+        "category": "EDTECH · PYTHON & QA TESTING",
+        "description": "Plataforma educativa interactiva creada para enseñar a desarrollar y ejecutar pruebas de software en Python con ejemplos claros junto a PySer, su mascota guía. Abarca desde los fundamentos y el patrón AAA hasta pruebas unitarias, de humo, interfaz, rendimiento y aceptación para validar métodos, funciones y flujos internos más allá de las pruebas manuales.",
+        "challenges": "Construir un entorno práctico con terminal interactiva integrada y acompañamiento guiado de PySer, permitiendo ejecutar paso a paso cada tipo de prueba (AAA, unitarias, smoke, UI, rendimiento y aceptación) directamente dentro de la plataforma sin fricción de configuración."
       },
       "psychDept": {
         "title": "Gestión Integral — Departamento Psicológico",
         "client": "Sala de Armas Jacinto Lara",
-        "category": "PLATAFORMA INSTITUCIONAL · END-TO-END",
-        "description": "Plataforma web completa desarrollada de extremo a extremo para la gestión de expedientes clínicos, seguimiento evolutivo de pacientes y reportes administrativos.",
-        "challenges": "Estructuración de base de datos relacional para historiales clínicos, trazabilidad de citas y reportería administrativa en tiempo real."
+        "category": "PLATAFORMA INSTITUCIONAL · PSICOLOGÍA DEPORTIVA",
+        "description": "Sistema web institucional desarrollado para la gestión psicológica de atletas de esgrima, centralizando su Historia de Vida, evaluaciones psicométricas en distintas fases de competición y planes de tratamiento personalizado.",
+        "challenges": "Diseñar el flujo dinámico de evaluación psicológica con 3 tipos de tests mediante modales adaptativos (antes, durante y después de cada competencia) para detectar patrones de conducta, optimizar el rendimiento deportivo y prescribir tratamientos como técnicas de respiración y fortalecimiento individual."
       },
       "mobileApp": {
-        "title": "App Móvil Multiplataforma con API REST",
-        "client": "Prototipo Funcional · React Native",
+        "title": "App Móvil — Clínica Veterinaria",
+        "client": "Clínica Veterinaria Dra. Ana María Camacaro",
         "category": "DESARROLLO MÓVIL · IOS & ANDROID",
-        "description": "Prototipo funcional de aplicación móvil multiplataforma construida con React Native y TypeScript, con navegación nativa, gestión de estado y sincronización en tiempo real con backend FastAPI.",
-        "challenges": "Arquitectura de hooks reutilizables para consumo resiliente de endpoints REST, manejo de caché local y experiencia fluida entre pantallas nativas."
+        "description": "Aplicación móvil multiplataforma desarrollada como extensión directa del sistema clínico principal, permitiendo a la doctora consultar y gestionar en movilidad los módulos esenciales de Clientes, Pacientes, Historia Clínica, Citas y Pagos.",
+        "challenges": "Sincronizar de forma segura e inmediata la operación móvil con la API REST en FastAPI, integrando autenticación completa (login, registro, recuperación de contraseña y perfil) para agilizar la revisión de historias clínicas y el control de citas desde cualquier lugar."
       }
     }
   },
@@ -93,42 +93,25 @@
     }
   },
   "about": {
-    "eyebrow": "PERFIL & FORMACIÓN",
-    "title": "Ingeniería modular con foco en calidad",
-    "lead": "Soy Técnico Superior Universitario (TSU) en Informática y estudiante de último año de Ingeniería en Informática.",
-    "body": "Mi enfoque se centra en el diseño de sistemas modulares, escalables y mantenibles aplicando principios DRY y separación clara de responsabilidades. Desarrollo soluciones Full-Stack (web y móvil) respaldadas por bases de datos SQL optimizadas y aseguramiento de la calidad mediante pruebas automatizadas y de carga.",
-    "highlights": [
-      {
-        "label": "Formación Académica",
-        "value": "TSU en Informática · Último año de Ingeniería en Informática"
-      },
-      {
-        "label": "Arquitectura & Full-Stack",
-        "value": "Sistemas modulares, principios DRY, web y desarrollo móvil"
-      },
-      {
-        "label": "Aseguramiento de Calidad",
-        "value": "Pruebas automatizadas con Pytest, carga con Locust y validación API"
-      }
-    ],
-    "timelineTitle": "Trayectoria Académica & Profesional",
-    "timeline": [
-      {
-        "period": "ETAPA 01 · TÍTULO",
-        "title": "Graduado como TSU en Informática",
-        "detail": "Fundamentos sólidos en programación estructurada, modelado de bases de datos relacionales y desarrollo de software."
-      },
-      {
-        "period": "ETAPA 02 · PRODUCCIÓN",
-        "title": "Sistemas Reales en Producción",
-        "detail": "Desarrollo Full-Stack de plataformas institucionales y clínicas de extremo a extremo (Clínica Veterinaria, Sala de Armas Jacinto Lara, Aprende Testing) aplicando pruebas automatizadas y de carga."
-      },
-      {
-        "period": "ETAPA 03 · ACTUALIDAD",
-        "title": "Último Año de Ingeniería en Informática",
-        "detail": "Especialización en arquitectura de software escalable, código limpio (DRY), desarrollo web/móvil y aseguramiento de la calidad."
-      }
-    ]
+    "title": "Sobre mí",
+    "p1": "Soy Yahir Rivero, desarrollador de software en Barquisimeto. La programación me llamó la atención desde pequeño, hasta que se me dio la oportunidad de estudiarla formalmente en la UPTAEB. Si algo me define es la disciplina y las ganas de aprender siempre un poco más: nunca me quedo con lo primero que leo o investigo, siempre busco profundizar por crecimiento personal y para construir mejores soluciones.",
+    "p2": "Lo que más me enorgullece hasta ahora es haber aportado soluciones reales a través de mi trabajo. Me ha tocado sentarme con profesionales de áreas muy distintas desde el sector salud hasta el deporte de alto rendimiento para entender sus necesidades desde cero y transformar procesos manuales en herramientas digitales que hoy facilitan su día a día.",
+    "p3": "Además de desarrollar, me gusta enseñar. Fui seleccionado como preparador en mi universidad para apoyar a otros estudiantes en programación y creé Aprende Testing con Python con un propósito claro: ofrecer la guía práctica y directa que a mí me habría encantado tener cuando empecé.",
+    "education": {
+      "badge": "FORMACIÓN ACADÉMICA",
+      "milestones": [
+        {
+          "period": "ÚLTIMO AÑO · EN CURSO",
+          "title": "Ingeniería en Informática",
+          "detail": "Cursando el tramo final de la carrera en la UPTAEB con foco en arquitectura de software, junto a mi labor como preparador académico en programación."
+        },
+        {
+          "period": "TÍTULO OBTENIDO",
+          "title": "TSU en Informática",
+          "detail": "Graduado con base práctica en lógica de programación, modelado relacional de datos y desarrollo completo de sistemas."
+        }
+      ]
+    }
   },
   "contact": {
     "eyebrow": "CONECTEMOS",
@@ -137,11 +120,17 @@
     "emailLabel": "Correo directo",
     "copyButton": "Copiar correo",
     "copiedButton": "¡Copiado!",
-    "downloadCv": "Descargar CV (PDF)",
+    "downloadCv": "Ver y Descargar CV (PDF)",
     "socialsLabel": "Enlaces profesionales"
   },
+  "cvModal": {
+    "title": "Vista Previa",
+    "downloadBtn": "Descargar PDF",
+    "closeAria": "Cerrar vista previa del CV",
+    "fallbackHint": "Tu navegador no permite incrustar PDFs directamente aquí. Puedes descargarlo con el botón de abajo.",
+    "mobileHint": "¿No se visualiza completo en tu móvil?"
+  },
   "footer": {
-    "status": "Disponible para oportunidades y proyectos",
     "backToTop": "Volver arriba",
     "rights": "Todos los derechos reservados."
   }

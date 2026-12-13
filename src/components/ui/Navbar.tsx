@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, FileDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, FileText, Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
 import { DEFAULT_LOCALE, getDictionary, type Locale } from '../../i18n/utils';
+import { openCVPreview } from './CVPreviewModal';
 import LanguageToggle from './LanguageToggle';
 
 export default function Navbar() {
@@ -35,14 +36,14 @@ export default function Navbar() {
         {/* Left Brand Pill */}
         <a
           href="#hero-section"
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/15 bg-[#080A10]/80 px-4 py-2 backdrop-blur-xl transition-colors hover:border-[#0B63F6]/70"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/15 bg-[#080A10]/80 px-3.5 sm:px-4 py-2 backdrop-blur-xl transition-colors hover:border-[#0B63F6]/70"
         >
-          <span className="font-mono text-xs font-bold tracking-widest text-white">
+          <span className="font-mono text-xs font-bold tracking-wider text-white">
             {SITE_CONFIG.brand.shortName}
           </span>
-          <sup className="font-mono text-[10px] font-semibold text-[#F5FF00]">
+          <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-[#F5FF00]/45 bg-[#F5FF00]/12 px-1 font-mono text-[10px] font-bold leading-none text-[#F5FF00] shadow-[0_0_10px_rgba(245,255,0,0.22)]">
             {SITE_CONFIG.brand.yearBadge}
-          </sup>
+          </span>
         </a>
 
         {/* Center Glass Pill Navigation */}
@@ -65,17 +66,15 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <LanguageToggle onLocaleChange={setLocale} />
 
-          <a
-            href={SITE_CONFIG.brand.cvPath}
-            download
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={openCVPreview}
             aria-label={t.cvAria}
-            className="hidden sm:inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/15 bg-[#080A10]/80 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-200 backdrop-blur-xl transition-colors hover:border-[#0B63F6]/70 hover:text-white"
+            className="hidden sm:inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/15 bg-[#080A10]/80 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-200 backdrop-blur-xl transition-colors hover:border-[#0B63F6]/70 hover:text-white cursor-pointer"
           >
             <span>{t.cvLabel}</span>
-            <FileDown className="h-3.5 w-3.5 text-[#0B63F6]" aria-hidden="true" />
-          </a>
+            <FileText className="h-3.5 w-3.5 text-[#0B63F6]" aria-hidden="true" />
+          </button>
 
           <a
             href="#contact-section"
@@ -121,16 +120,17 @@ export default function Navbar() {
               </li>
             ))}
             <li className="pt-2 flex items-center gap-2 border-t border-white/10">
-              <a
-                href={SITE_CONFIG.brand.cvPath}
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 py-2.5 font-mono text-xs font-semibold text-zinc-200"
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openCVPreview();
+                }}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 py-2.5 font-mono text-xs font-semibold text-zinc-200 cursor-pointer"
               >
                 <span>{t.cvLabel}</span>
-                <FileDown className="h-3.5 w-3.5 text-[#0B63F6]" aria-hidden="true" />
-              </a>
+                <FileText className="h-3.5 w-3.5 text-[#0B63F6]" aria-hidden="true" />
+              </button>
               <a
                 href="#contact-section"
                 onClick={() => setMobileOpen(false)}

@@ -43,12 +43,14 @@ export function buildHeroScene(container: HTMLElement): HeroSceneController {
   const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
   camera.position.set(0, 0, 6.2);
 
+  const getMaxPixelRatio = () => (window.innerWidth < 768 ? 1.5 : 1.75);
+
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
     alpha: true,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, getMaxPixelRatio()));
   renderer.setSize(width, height);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.18;
@@ -213,6 +215,7 @@ export function buildHeroScene(container: HTMLElement): HeroSceneController {
 
     camera.aspect = newW / newH;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, getMaxPixelRatio()));
     renderer.setSize(newW, newH);
     applyResponsiveScale(newW);
   });
@@ -296,7 +299,7 @@ export function buildHeroScene(container: HTMLElement): HeroSceneController {
   return {
     setScrollProgress: (progress: number) => {
       scrollProgress = Math.max(0, Math.min(1, progress));
-      if (isInViewport && !rafId) {
+      if (isInViewport && !document.hidden && !rafId) {
         renderFrame();
       }
     },
